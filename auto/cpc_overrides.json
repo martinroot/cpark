@@ -1,0 +1,11 @@
+{
+  "overrides": [
+    {
+      "camp_id": 1176,
+      "geo": "LB",
+      "max_cpc": 0.00025,
+      "check_after_clicks": 100,
+      "respect_min_bid": true
+    }
+  ]
+}

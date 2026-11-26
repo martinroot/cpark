@@ -1,0 +1,2442 @@
+Clickadilla
+ 2.7.1 
+OAS 3.0
+Our API was created to process all of the operational needs for your Ads. We can help you to manage your advertising campaigns and view detailed statistics through the API. We designed the Clickadilla API following the REST principles.
+
+Terms of service
+Servers
+
+https://core.clickadilla.com/api/v1
+
+Authorize
+Campaigns
+Actions and information about your campaigns
+
+
+
+GET
+/campaigns
+List campaigns
+
+
+Parameters
+Try it out
+Name	Description
+page
+integer
+(query)
+Current page of the collection. Default: 1
+
+page
+Responses
+Code	Description	Links
+200	
+The list of campaigns, which is divided per pages
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 50,
+      "name": "Diverse eco-centric costarymanagement",
+      "status": "active",
+      "latest_approval": {
+        "status": "needs_edits",
+        "reject_cause": null,
+        "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+        "created_at": "2019-09-13T13:28:13+00:00",
+        "updated_at": "2019-09-25T09:58:31+00:00",
+        "deleted_at": null
+      },
+      "ad_format": "banner",
+      "ad_format_id": 2,
+      "ad_type_id": 1,
+      "active_from": "2019-10-01T00:00:00+00:00",
+      "active_to": null,
+      "calendar_limits": {
+        "4": [
+          [
+            1
+          ]
+        ],
+        "8": [
+          {
+            "3": 1
+          },
+          {
+            "4": 6
+          }
+        ]
+      },
+      "price": 3.7,
+      "pricing_model": "cpm",
+      "limit_type": "money",
+      "daily_click_limit": null,
+      "daily_impression_limit": 100,
+      "daily_money_limit": null,
+      "hourly_click_limit": "null,",
+      "hourly_impression_limit": "null,",
+      "hourly_money_limit": "null,",
+      "total_click_limit": "null,",
+      "total_impression_limit": "null,",
+      "total_money_limit": "null,",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    }
+  ],
+  "links": {
+    "first": "https://core.clickadilla.com/api/v1/campaigns?page=1",
+    "last": "https://core.clickadilla.com/api/v1/campaigns?page=2",
+    "prev": "https://core.clickadilla.com/api/v1/campaigns?page=4",
+    "next": "https://core.clickadilla.com/api/v1/campaigns?page=5"
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 5,
+    "path": "https://core.clickadilla.com/api/v1/campaigns",
+    "per_page": 15,
+    "to": 15,
+    "total": 70
+  }
+}
+No links
+
+POST
+/campaigns
+Create campaign
+
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "name": "string",
+  "activate_on_approve": true,
+  "activate_on_topup": true,
+  "ad_format": "banner",
+  "ad_format_id": 0,
+  "ad_id": 0,
+  "pricing_model": "cpm",
+  "price": 0,
+  "enable_price_auto_adjust": true,
+  "max_adjusted_price": 0,
+  "price_adjustment_ratio": 0,
+  "limit_type": "money",
+  "hourly_impression_limit": 10,
+  "daily_impression_limit": 10,
+  "total_impression_limit": 10,
+  "hourly_click_limit": 10,
+  "daily_click_limit": 10,
+  "total_click_limit": 10,
+  "hourly_money_limit": 0,
+  "daily_money_limit": 0,
+  "total_money_limit": 0,
+  "active_from": "string",
+  "active_to": "string",
+  "calendar_limits": "string",
+  "targets": {
+    "web_push_subscription_time_target": {
+      "subscription_days_number": 0
+    },
+    "uniques_target": {
+      "accept": true
+    },
+    "country_target": {
+      "country_ids": [
+        0
+      ]
+    },
+    "region_target": "string",
+    "city_target": "string",
+    "browser_target": {
+      "browser_ids": [
+        {
+          "browser_id": 0,
+          "browser_version": 0
+        }
+      ]
+    },
+    "language_target": {
+      "language_ids": [
+        0
+      ]
+    },
+    "traffic_type_target": {
+      "traffic_type_id": 0
+    },
+    "operating_system_target": {
+      "operating_system_ids": [
+        {
+          "operating_system_id": 0,
+          "operating_system_version": 0
+        }
+      ]
+    },
+    "device_vendor_target": {
+      "device_vendor_ids": [
+        0
+      ]
+    },
+    "device_model_target": {
+      "device_model_ids": [
+        0
+      ]
+    },
+    "carrier_target": {
+      "type": "all",
+      "carrier_ids": [
+        0
+      ]
+    },
+    "ip2_location_type_target": {
+      "ip2_location_type_ids": [
+        0
+      ]
+    },
+    "site_target": {
+      "accept": true,
+      "premium": true,
+      "site_ids": [
+        0
+      ]
+    },
+    "placement_type_target": {
+      "placement_type_ids": [
+        0
+      ]
+    },
+    "category_target": {
+      "category_ids": [
+        0
+      ]
+    }
+  }
+}
+Responses
+Code	Description	Links
+201	
+Created
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 50,
+    "name": "Diverse eco-centric costarymanagement",
+    "status": "active",
+    "latest_approval": {
+      "status": "needs_edits",
+      "reject_cause": null,
+      "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    },
+    "ad_format": "banner",
+    "ad_format_id": 2,
+    "ad_type_id": 1,
+    "active_from": "2019-10-01T00:00:00+00:00",
+    "active_to": null,
+    "calendar_limits": {
+      "4": [
+        [
+          1
+        ]
+      ],
+      "8": [
+        {
+          "3": 1
+        },
+        {
+          "4": 6
+        }
+      ]
+    },
+    "price": 3.7,
+    "pricing_model": "cpm",
+    "limit_type": "money",
+    "daily_click_limit": null,
+    "daily_impression_limit": 100,
+    "daily_money_limit": null,
+    "hourly_click_limit": "null,",
+    "hourly_impression_limit": "null,",
+    "hourly_money_limit": "null,",
+    "total_click_limit": "null,",
+    "total_impression_limit": "null,",
+    "total_money_limit": "null,",
+    "created_at": "2019-09-13T13:28:13+00:00",
+    "updated_at": "2019-09-25T09:58:31+00:00",
+    "deleted_at": null
+  }
+}
+No links
+
+POST
+/campaigns/activate
+Activate campaigns
+
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "campaign_ids": [
+    0
+  ]
+}
+Responses
+Code	Description	Links
+204	
+Campaigns activated
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 50,
+    "name": "Diverse eco-centric costarymanagement",
+    "status": "active",
+    "latest_approval": {
+      "status": "needs_edits",
+      "reject_cause": null,
+      "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    },
+    "ad_format": "banner",
+    "ad_format_id": 2,
+    "ad_type_id": 1,
+    "active_from": "2019-10-01T00:00:00+00:00",
+    "active_to": null,
+    "calendar_limits": {
+      "4": [
+        [
+          1
+        ]
+      ],
+      "8": [
+        {
+          "3": 1
+        },
+        {
+          "4": 6
+        }
+      ]
+    },
+    "price": 3.7,
+    "pricing_model": "cpm",
+    "limit_type": "money",
+    "daily_click_limit": null,
+    "daily_impression_limit": 100,
+    "daily_money_limit": null,
+    "hourly_click_limit": "null,",
+    "hourly_impression_limit": "null,",
+    "hourly_money_limit": "null,",
+    "total_click_limit": "null,",
+    "total_impression_limit": "null,",
+    "total_money_limit": "null,",
+    "created_at": "2019-09-13T13:28:13+00:00",
+    "updated_at": "2019-09-25T09:58:31+00:00",
+    "deleted_at": null
+  }
+}
+No links
+422	
+Campaigns can not be activated for some reasons
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+POST
+/campaigns/pause
+Pause campaigns
+
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "campaign_ids": [
+    0
+  ]
+}
+Responses
+Code	Description	Links
+204	
+Campaigns paused
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 50,
+    "name": "Diverse eco-centric costarymanagement",
+    "status": "active",
+    "latest_approval": {
+      "status": "needs_edits",
+      "reject_cause": null,
+      "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    },
+    "ad_format": "banner",
+    "ad_format_id": 2,
+    "ad_type_id": 1,
+    "active_from": "2019-10-01T00:00:00+00:00",
+    "active_to": null,
+    "calendar_limits": {
+      "4": [
+        [
+          1
+        ]
+      ],
+      "8": [
+        {
+          "3": 1
+        },
+        {
+          "4": 6
+        }
+      ]
+    },
+    "price": 3.7,
+    "pricing_model": "cpm",
+    "limit_type": "money",
+    "daily_click_limit": null,
+    "daily_impression_limit": 100,
+    "daily_money_limit": null,
+    "hourly_click_limit": "null,",
+    "hourly_impression_limit": "null,",
+    "hourly_money_limit": "null,",
+    "total_click_limit": "null,",
+    "total_impression_limit": "null,",
+    "total_money_limit": "null,",
+    "created_at": "2019-09-13T13:28:13+00:00",
+    "updated_at": "2019-09-25T09:58:31+00:00",
+    "deleted_at": null
+  }
+}
+No links
+422	
+Campaigns can not be paused for some reasons
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+POST
+/campaigns/delete
+Delete campaigns
+
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "campaign_ids": [
+    0
+  ]
+}
+Responses
+Code	Description	Links
+204	
+Campaigns delete
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 50,
+    "name": "Diverse eco-centric costarymanagement",
+    "status": "active",
+    "latest_approval": {
+      "status": "needs_edits",
+      "reject_cause": null,
+      "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    },
+    "ad_format": "banner",
+    "ad_format_id": 2,
+    "ad_type_id": 1,
+    "active_from": "2019-10-01T00:00:00+00:00",
+    "active_to": null,
+    "calendar_limits": {
+      "4": [
+        [
+          1
+        ]
+      ],
+      "8": [
+        {
+          "3": 1
+        },
+        {
+          "4": 6
+        }
+      ]
+    },
+    "price": 3.7,
+    "pricing_model": "cpm",
+    "limit_type": "money",
+    "daily_click_limit": null,
+    "daily_impression_limit": 100,
+    "daily_money_limit": null,
+    "hourly_click_limit": "null,",
+    "hourly_impression_limit": "null,",
+    "hourly_money_limit": "null,",
+    "total_click_limit": "null,",
+    "total_impression_limit": "null,",
+    "total_money_limit": "null,",
+    "created_at": "2019-09-13T13:28:13+00:00",
+    "updated_at": "2019-09-25T09:58:31+00:00",
+    "deleted_at": null
+  }
+}
+No links
+422	
+Campaigns can not be deleted for some reasons
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+GET
+/campaigns/{id}
+Get campaign
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+Responses
+Code	Description	Links
+200	
+Information about the campaign
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 50,
+    "name": "Diverse eco-centric costarymanagement",
+    "status": "active",
+    "latest_approval": {
+      "status": "needs_edits",
+      "reject_cause": null,
+      "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    },
+    "ad_format": "banner",
+    "ad_format_id": 2,
+    "ad_type_id": 1,
+    "active_from": "2019-10-01T00:00:00+00:00",
+    "active_to": null,
+    "calendar_limits": {
+      "4": [
+        [
+          1
+        ]
+      ],
+      "8": [
+        {
+          "3": 1
+        },
+        {
+          "4": 6
+        }
+      ]
+    },
+    "price": 3.7,
+    "pricing_model": "cpm",
+    "limit_type": "money",
+    "daily_click_limit": null,
+    "daily_impression_limit": 100,
+    "daily_money_limit": null,
+    "hourly_click_limit": "null,",
+    "hourly_impression_limit": "null,",
+    "hourly_money_limit": "null,",
+    "total_click_limit": "null,",
+    "total_impression_limit": "null,",
+    "total_money_limit": "null,",
+    "created_at": "2019-09-13T13:28:13+00:00",
+    "updated_at": "2019-09-25T09:58:31+00:00",
+    "deleted_at": null
+  }
+}
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+PATCH
+/campaigns/{id}
+Update campaign
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "name": "string",
+  "activate_on_approve": true,
+  "activate_on_topup": true,
+  "ad_format": "banner",
+  "ad_format_id": 0,
+  "ad_id": 0,
+  "pricing_model": "cpm",
+  "price": 0,
+  "enable_price_auto_adjust": true,
+  "max_adjusted_price": 0,
+  "price_adjustment_ratio": 0,
+  "limit_type": "money",
+  "hourly_impression_limit": 10,
+  "daily_impression_limit": 10,
+  "total_impression_limit": 10,
+  "hourly_click_limit": 10,
+  "daily_click_limit": 10,
+  "total_click_limit": 10,
+  "hourly_money_limit": 0,
+  "daily_money_limit": 0,
+  "total_money_limit": 0,
+  "active_from": "string",
+  "active_to": "string",
+  "calendar_limits": "string",
+  "targets": {
+    "web_push_subscription_time_target": {
+      "subscription_days_number": 0
+    },
+    "uniques_target": {
+      "accept": true
+    },
+    "country_target": {
+      "country_ids": [
+        0
+      ]
+    },
+    "region_target": "string",
+    "city_target": "string",
+    "browser_target": {
+      "browser_ids": [
+        {
+          "browser_id": 0,
+          "browser_version": 0
+        }
+      ]
+    },
+    "language_target": {
+      "language_ids": [
+        0
+      ]
+    },
+    "traffic_type_target": {
+      "traffic_type_id": 0
+    },
+    "operating_system_target": {
+      "operating_system_ids": [
+        {
+          "operating_system_id": 0,
+          "operating_system_version": 0
+        }
+      ]
+    },
+    "device_vendor_target": {
+      "device_vendor_ids": [
+        0
+      ]
+    },
+    "device_model_target": {
+      "device_model_ids": [
+        0
+      ]
+    },
+    "carrier_target": {
+      "type": "all",
+      "carrier_ids": [
+        0
+      ]
+    },
+    "ip2_location_type_target": {
+      "ip2_location_type_ids": [
+        0
+      ]
+    },
+    "site_target": {
+      "accept": true,
+      "premium": true,
+      "site_ids": [
+        0
+      ]
+    },
+    "placement_type_target": {
+      "placement_type_ids": [
+        0
+      ]
+    },
+    "category_target": {
+      "category_ids": [
+        0
+      ]
+    }
+  }
+}
+Responses
+Code	Description	Links
+200	
+Information about the campaign
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 50,
+    "name": "Diverse eco-centric costarymanagement",
+    "status": "active",
+    "latest_approval": {
+      "status": "needs_edits",
+      "reject_cause": null,
+      "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+      "created_at": "2019-09-13T13:28:13+00:00",
+      "updated_at": "2019-09-25T09:58:31+00:00",
+      "deleted_at": null
+    },
+    "ad_format": "banner",
+    "ad_format_id": 2,
+    "ad_type_id": 1,
+    "active_from": "2019-10-01T00:00:00+00:00",
+    "active_to": null,
+    "calendar_limits": {
+      "4": [
+        [
+          1
+        ]
+      ],
+      "8": [
+        {
+          "3": 1
+        },
+        {
+          "4": 6
+        }
+      ]
+    },
+    "price": 3.7,
+    "pricing_model": "cpm",
+    "limit_type": "money",
+    "daily_click_limit": null,
+    "daily_impression_limit": 100,
+    "daily_money_limit": null,
+    "hourly_click_limit": "null,",
+    "hourly_impression_limit": "null,",
+    "hourly_money_limit": "null,",
+    "total_click_limit": "null,",
+    "total_impression_limit": "null,",
+    "total_money_limit": "null,",
+    "created_at": "2019-09-13T13:28:13+00:00",
+    "updated_at": "2019-09-25T09:58:31+00:00",
+    "deleted_at": null
+  }
+}
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+DELETE
+/campaigns/{id}
+Delete campaign
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+Responses
+Code	Description	Links
+200	
+Successful operation, 204
+
+Media type
+Controls Accept header.
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+POST
+/campaigns/{id}/targets/site
+Update campaign site target
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+site_ids[]
+array[integer]
+(query)
+The array of site IDs
+
+domains[]
+array[string]
+(query)
+The array of site domains
+
+accept *
+integer
+(query)
+If true, the campaign will receive traffic from listed sites, otherwise they will be denied
+
+Available values : 0, 1
+
+
+0
+premium *
+integer
+(query)
+If true, the campaign will receive traffic from premium sites
+
+Available values : 0, 1
+
+
+0
+Responses
+Code	Description	Links
+204	
+Successful operation
+
+Media type
+Controls Accept header.
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+POST
+/campaigns/{id}/pause
+Pause campaign
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+Responses
+Code	Description	Links
+204	
+Successful operation
+
+Media type
+Controls Accept header.
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+422	
+Campaign can not be paused for some reasons
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+POST
+/campaigns/{id}/activate
+Activate campaign
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+Responses
+Code	Description	Links
+204	
+Successful operation
+
+Media type
+Controls Accept header.
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+422	
+Campaign can not be activated for some reasons
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+POST
+/campaigns/{id}/pricing
+Update campaign pricing
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The campaign’s unique ID
+
+id
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "site_biddings": [
+    {
+      "site_ids": [
+        0
+      ],
+      "price": 0
+    }
+  ],
+  "cpa_goals": [
+    {
+      "country_ids": [
+        0
+      ],
+      "price": 0
+    }
+  ],
+  "price": 0
+}
+Responses
+Code	Description	Links
+204	
+Successful operation
+
+Media type
+Controls Accept header.
+No links
+404	
+Campaign not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+GET
+/campaign-statistics
+Campaign statistics
+
+
+Parameters
+Try it out
+Name	Description
+campaigns[]
+array[integer]
+(query)
+Campaigns ids
+
+statuses[]
+array[string]
+(query)
+Campaigns statuses. Empty array or any of active,archived, pausedstatuses.
+
+ad_formats[]
+array[string]
+(query)
+Campaigns advertisment formats. Any of banner, popunder, web-push, in-stream-ad, native-ad or empty array. If array is empty, this field wont take part in the database query.
+
+group
+string
+(query)
+Campaigns group parameter. Select the value of the group parameter to generate statistics according to the parameter value. One of date, campaign, hour, banner, image, webPush, inStreamId, nativeAd, browser, carrier, country, operatingSystem, site. If group is empty, the date value will be selected.
+
+group
+start_date
+string
+(query)
+The beginning of the period for receiving data in format YYYY-MM-DD. If the period parameters are not chosen, the statistics will be displayed for the latest month.
+
+start_date
+end_date
+string
+(query)
+The ending of the period for receiving data in format YYYY-MM-DD.
+
+end_date
+Responses
+Code	Description	Links
+200	
+response
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "date": "2020-04-21",
+      "impressions": 140,
+      "cost": 40,
+      "clicks": 70,
+      "video_views": 0,
+      "conversions": 0,
+      "revenue": 0,
+      "ctr": 0
+    }
+  ]
+}
+No links
+Feeds
+Information about your feeds
+
+
+
+GET
+/feed-statistics
+Feed statistics
+
+
+Parameters
+Try it out
+Name	Description
+start_date
+string
+(query)
+The beginning of the period for receiving data in format YYYY-MM-DD
+
+start_date
+end_date
+string
+(query)
+The ending of the period for receiving data in format YYYY-MM-DD
+
+end_date
+feeds[]
+array[string]
+(query)
+The array of feed IDs
+
+Responses
+Code	Description	Links
+200	
+Feed statistics for the specified period.
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "cost": 46.33,
+      "impressions": 12524,
+      "clicks": 654,
+      "period": "2017-08-17"
+    }
+  ]
+}
+No links
+
+GET
+/feeds/{id}/stats
+Feed statistics
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The feed’s unique ID
+
+id
+date-from
+string
+(query)
+The beginning of the period for receiving data in format YYYY-MM-DD. If the period parameters are not chosen, the statistics will be displayed for the latest month.
+
+date-from
+date-to
+string
+(query)
+The ending of the period for receiving data in format YYYY-MM-DD.
+
+date-to
+Responses
+Code	Description	Links
+200	
+Feed statistics for the specified period.
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "cost": 46.33,
+      "impressions": 12524,
+      "clicks": 654,
+      "period": "2017-08-17"
+    }
+  ]
+}
+No links
+Collections
+Collections used by service
+
+
+
+GET
+/ad-formats
+List ad formats
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of ad-formats
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Banner",
+      "size": "300x250",
+      "type": "banner"
+    }
+  ]
+}
+No links
+
+GET
+/browsers
+List browsers
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of browsers
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 2,
+      "name": "Chrome"
+    }
+  ]
+}
+No links
+
+GET
+/carriers
+List carriers
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of carriers
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Vodafone",
+      "country_ids": [
+        2
+      ]
+    }
+  ]
+}
+No links
+
+GET
+/languages
+List languages
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of languages
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 33,
+      "name": "English",
+      "iso_code2": "en"
+    }
+  ]
+}
+No links
+
+GET
+/operating-systems
+List operating systems
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of operating systems
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Windows"
+    }
+  ]
+}
+No links
+
+GET
+/countries
+List countries
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of countries
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 234,
+      "name": "United States of America",
+      "iso_code_2": "US",
+      "iso_code_3": "USA"
+    }
+  ]
+}
+No links
+
+GET
+/sites
+List sites
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of sites
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 25,
+      "domain": "imzog.com",
+      "premium": true
+    }
+  ]
+}
+No links
+
+GET
+/categories
+List categories
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of categories
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Adult"
+    }
+  ]
+}
+No links
+
+GET
+/placement-types
+List of placement types
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of placement types
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 4,
+      "name": "Mobile header",
+      "ad_format_id": 10
+    }
+  ]
+}
+No links
+
+GET
+/traffic-types
+List of traffic types
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of traffic types
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Desktop",
+      "boss_tds_os_types": [
+        "computer"
+      ]
+    }
+  ]
+}
+No links
+
+GET
+/ip2-location-types
+List IP2 location types
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+The list of IP2 location types
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Commercial"
+    }
+  ]
+}
+No links
+Account
+
+
+GET
+/profile
+Get profile information
+
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+User profile data
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "name": "string",
+    "email": "string",
+    "balance": 0,
+    "reserved_balance": 0,
+    "postback_endpoint": "string"
+  }
+}
+No links
+
+GET
+/payments/invoices
+Get list of invoiced payments
+
+
+Parameters
+Try it out
+Name	Description
+page
+integer
+(query)
+Current page of the collection. Default: 1
+
+page
+Responses
+Code	Description	Links
+200	
+List of invoices
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "short_name": "string",
+      "amount": 0,
+      "created_at": "string",
+      "payed_at": "string"
+    }
+  ],
+  "links": {
+    "first": "https://core.clickadilla.com/api/v1/campaigns?page=1",
+    "last": "https://core.clickadilla.com/api/v1/campaigns?page=2",
+    "prev": "https://core.clickadilla.com/api/v1/campaigns?page=4",
+    "next": "https://core.clickadilla.com/api/v1/campaigns?page=5"
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 5,
+    "path": "https://core.clickadilla.com/api/v1/campaigns",
+    "per_page": 15,
+    "to": 15,
+    "total": 70
+  }
+}
+No links
+Ads
+
+
+GET
+/ads
+List ads
+
+
+Parameters
+Try it out
+Name	Description
+page
+integer
+(query)
+Current page of the collection. Default: 1
+
+page
+ad_format_type
+string
+(query)
+The ad format type of ads to retrieve
+
+Available values : popunder, banner, web-push, in-stream-ad, native-ad, direct-link, interstitial, ios-calendar, gallery, in-page-ad
+
+
+--
+size
+string
+(query)
+The size of ads to retrieve
+
+size
+Responses
+Code	Description	Links
+200	
+The list of ads, which is divided per pages
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": [
+    {
+      "id": 0,
+      "name": "string",
+      "size": "string",
+      "status": "string",
+      "ad_format_type": "string",
+      "model": {},
+      "latest_approval": {
+        "status": "string",
+        "reject_cause": "string",
+        "details": "string",
+        "created_at": "string",
+        "updated_at": "string",
+        "deleted_at": "string"
+      },
+      "campaigns": [
+        {
+          "id": 50,
+          "name": "Diverse eco-centric costarymanagement",
+          "status": "active",
+          "latest_approval": {
+            "status": "needs_edits",
+            "reject_cause": null,
+            "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+            "created_at": "2019-09-13T13:28:13+00:00",
+            "updated_at": "2019-09-25T09:58:31+00:00",
+            "deleted_at": null
+          },
+          "ad_format": "banner",
+          "ad_format_id": 2,
+          "ad_type_id": 1,
+          "active_from": "2019-10-01T00:00:00+00:00",
+          "active_to": null,
+          "calendar_limits": {
+            "4": [
+              [
+                1
+              ]
+            ],
+            "8": [
+              {
+                "3": 1
+              },
+              {
+                "4": 6
+              }
+            ]
+          },
+          "price": 3.7,
+          "pricing_model": "cpm",
+          "limit_type": "money",
+          "daily_click_limit": null,
+          "daily_impression_limit": 100,
+          "daily_money_limit": null,
+          "hourly_click_limit": "null,",
+          "hourly_impression_limit": "null,",
+          "hourly_money_limit": "null,",
+          "total_click_limit": "null,",
+          "total_impression_limit": "null,",
+          "total_money_limit": "null,",
+          "created_at": "2019-09-13T13:28:13+00:00",
+          "updated_at": "2019-09-25T09:58:31+00:00",
+          "deleted_at": null
+        }
+      ],
+      "scan_reports": [
+        "string"
+      ],
+      "actions": {
+        "editable": true,
+        "deletable": true
+      },
+      "created_at": "string",
+      "updated_at": "string",
+      "deleted_at": "string"
+    }
+  ],
+  "links": {
+    "first": "https://core.clickadilla.com/api/v1/campaigns?page=1",
+    "last": "https://core.clickadilla.com/api/v1/campaigns?page=2",
+    "prev": "https://core.clickadilla.com/api/v1/campaigns?page=4",
+    "next": "https://core.clickadilla.com/api/v1/campaigns?page=5"
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 5,
+    "path": "https://core.clickadilla.com/api/v1/campaigns",
+    "per_page": 15,
+    "to": 15,
+    "total": 70
+  }
+}
+No links
+
+POST
+/ads
+Create d
+
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "name": "string",
+  "ad_format_type": "popunder",
+  "size": "string",
+  "type": "image",
+  "code": "string",
+  "url": "string",
+  "title": "string",
+  "direct_link_icon_id": 0,
+  "content_feed_name": "string",
+  "content_feed_url": "string",
+  "provider_website": "string",
+  "skip_time": 5,
+  "button_one": "string",
+  "button_two": "string",
+  "rotation_type": "random",
+  "impressions_threshold": 0,
+  "hours_threshold": 0,
+  "creatives": [
+    {
+      "url": "string",
+      "icon": 0,
+      "image": 0,
+      "videp": 0,
+      "title": "string",
+      "body": "string",
+      "description": "string",
+      "is_active": true,
+      "priority": 0,
+      "custom_starting_event_endpoint": "string",
+      "vast_tag": "string",
+      "motion_banner_params": {
+        "fader_color": "string",
+        "text_color": "string",
+        "button_color": "string",
+        "button_hover_color": "string",
+        "button_text_color": "string",
+        "button_text_hover_color": "string",
+        "button_text": "string",
+        "title_text": "string",
+        "description_text": "string",
+        "additional_text": "string"
+      }
+    }
+  ]
+}
+Responses
+Code	Description	Links
+201	
+Created
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 0,
+    "name": "string",
+    "size": "string",
+    "status": "string",
+    "ad_format_type": "string",
+    "model": {},
+    "latest_approval": {
+      "status": "string",
+      "reject_cause": "string",
+      "details": "string",
+      "created_at": "string",
+      "updated_at": "string",
+      "deleted_at": "string"
+    },
+    "campaigns": [
+      {
+        "id": 50,
+        "name": "Diverse eco-centric costarymanagement",
+        "status": "active",
+        "latest_approval": {
+          "status": "needs_edits",
+          "reject_cause": null,
+          "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+          "created_at": "2019-09-13T13:28:13+00:00",
+          "updated_at": "2019-09-25T09:58:31+00:00",
+          "deleted_at": null
+        },
+        "ad_format": "banner",
+        "ad_format_id": 2,
+        "ad_type_id": 1,
+        "active_from": "2019-10-01T00:00:00+00:00",
+        "active_to": null,
+        "calendar_limits": {
+          "4": [
+            [
+              1
+            ]
+          ],
+          "8": [
+            {
+              "3": 1
+            },
+            {
+              "4": 6
+            }
+          ]
+        },
+        "price": 3.7,
+        "pricing_model": "cpm",
+        "limit_type": "money",
+        "daily_click_limit": null,
+        "daily_impression_limit": 100,
+        "daily_money_limit": null,
+        "hourly_click_limit": "null,",
+        "hourly_impression_limit": "null,",
+        "hourly_money_limit": "null,",
+        "total_click_limit": "null,",
+        "total_impression_limit": "null,",
+        "total_money_limit": "null,",
+        "created_at": "2019-09-13T13:28:13+00:00",
+        "updated_at": "2019-09-25T09:58:31+00:00",
+        "deleted_at": null
+      }
+    ],
+    "scan_reports": [
+      "string"
+    ],
+    "actions": {
+      "editable": true,
+      "deletable": true
+    },
+    "created_at": "string",
+    "updated_at": "string",
+    "deleted_at": "string"
+  }
+}
+No links
+
+GET
+/ads/{id}
+Get ad
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The ad’s unique ID
+
+id
+Responses
+Code	Description	Links
+200	
+Information about the ad
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 0,
+    "name": "string",
+    "size": "string",
+    "status": "string",
+    "ad_format_type": "string",
+    "model": {},
+    "latest_approval": {
+      "status": "string",
+      "reject_cause": "string",
+      "details": "string",
+      "created_at": "string",
+      "updated_at": "string",
+      "deleted_at": "string"
+    },
+    "campaigns": [
+      {
+        "id": 50,
+        "name": "Diverse eco-centric costarymanagement",
+        "status": "active",
+        "latest_approval": {
+          "status": "needs_edits",
+          "reject_cause": null,
+          "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+          "created_at": "2019-09-13T13:28:13+00:00",
+          "updated_at": "2019-09-25T09:58:31+00:00",
+          "deleted_at": null
+        },
+        "ad_format": "banner",
+        "ad_format_id": 2,
+        "ad_type_id": 1,
+        "active_from": "2019-10-01T00:00:00+00:00",
+        "active_to": null,
+        "calendar_limits": {
+          "4": [
+            [
+              1
+            ]
+          ],
+          "8": [
+            {
+              "3": 1
+            },
+            {
+              "4": 6
+            }
+          ]
+        },
+        "price": 3.7,
+        "pricing_model": "cpm",
+        "limit_type": "money",
+        "daily_click_limit": null,
+        "daily_impression_limit": 100,
+        "daily_money_limit": null,
+        "hourly_click_limit": "null,",
+        "hourly_impression_limit": "null,",
+        "hourly_money_limit": "null,",
+        "total_click_limit": "null,",
+        "total_impression_limit": "null,",
+        "total_money_limit": "null,",
+        "created_at": "2019-09-13T13:28:13+00:00",
+        "updated_at": "2019-09-25T09:58:31+00:00",
+        "deleted_at": null
+      }
+    ],
+    "scan_reports": [
+      "string"
+    ],
+    "actions": {
+      "editable": true,
+      "deletable": true
+    },
+    "created_at": "string",
+    "updated_at": "string",
+    "deleted_at": "string"
+  }
+}
+No links
+404	
+The ad not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+PUT
+/ads/{id}
+Update ad
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The ad’s unique ID
+
+id
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "name": "string",
+  "ad_format_type": "popunder",
+  "size": "string",
+  "type": "image",
+  "code": "string",
+  "url": "string",
+  "title": "string",
+  "direct_link_icon_id": 0,
+  "content_feed_name": "string",
+  "content_feed_url": "string",
+  "provider_website": "string",
+  "skip_time": 5,
+  "button_one": "string",
+  "button_two": "string",
+  "rotation_type": "random",
+  "impressions_threshold": 0,
+  "hours_threshold": 0,
+  "creatives": [
+    {
+      "url": "string",
+      "icon": 0,
+      "image": 0,
+      "videp": 0,
+      "title": "string",
+      "body": "string",
+      "description": "string",
+      "is_active": true,
+      "priority": 0,
+      "custom_starting_event_endpoint": "string",
+      "vast_tag": "string",
+      "motion_banner_params": {
+        "fader_color": "string",
+        "text_color": "string",
+        "button_color": "string",
+        "button_hover_color": "string",
+        "button_text_color": "string",
+        "button_text_hover_color": "string",
+        "button_text": "string",
+        "title_text": "string",
+        "description_text": "string",
+        "additional_text": "string"
+      }
+    }
+  ]
+}
+Responses
+Code	Description	Links
+201	
+Created
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 0,
+    "name": "string",
+    "size": "string",
+    "status": "string",
+    "ad_format_type": "string",
+    "model": {},
+    "latest_approval": {
+      "status": "string",
+      "reject_cause": "string",
+      "details": "string",
+      "created_at": "string",
+      "updated_at": "string",
+      "deleted_at": "string"
+    },
+    "campaigns": [
+      {
+        "id": 50,
+        "name": "Diverse eco-centric costarymanagement",
+        "status": "active",
+        "latest_approval": {
+          "status": "needs_edits",
+          "reject_cause": null,
+          "details": "Your landing page has been rejected, please replace it to proceed with the campaign",
+          "created_at": "2019-09-13T13:28:13+00:00",
+          "updated_at": "2019-09-25T09:58:31+00:00",
+          "deleted_at": null
+        },
+        "ad_format": "banner",
+        "ad_format_id": 2,
+        "ad_type_id": 1,
+        "active_from": "2019-10-01T00:00:00+00:00",
+        "active_to": null,
+        "calendar_limits": {
+          "4": [
+            [
+              1
+            ]
+          ],
+          "8": [
+            {
+              "3": 1
+            },
+            {
+              "4": 6
+            }
+          ]
+        },
+        "price": 3.7,
+        "pricing_model": "cpm",
+        "limit_type": "money",
+        "daily_click_limit": null,
+        "daily_impression_limit": 100,
+        "daily_money_limit": null,
+        "hourly_click_limit": "null,",
+        "hourly_impression_limit": "null,",
+        "hourly_money_limit": "null,",
+        "total_click_limit": "null,",
+        "total_impression_limit": "null,",
+        "total_money_limit": "null,",
+        "created_at": "2019-09-13T13:28:13+00:00",
+        "updated_at": "2019-09-25T09:58:31+00:00",
+        "deleted_at": null
+      }
+    ],
+    "scan_reports": [
+      "string"
+    ],
+    "actions": {
+      "editable": true,
+      "deletable": true
+    },
+    "created_at": "string",
+    "updated_at": "string",
+    "deleted_at": "string"
+  }
+}
+No links
+
+DELETE
+/ads/{id}
+Delete ad
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The ad’s unique ID
+
+id
+Responses
+Code	Description	Links
+200	
+Successful operation, 204
+
+Media type
+Controls Accept header.
+No links
+404	
+The ad not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+Media
+
+
+POST
+/media
+Create media
+
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+multipart/form-data
+file
+string($binary)
+Responses
+Code	Description	Links
+201	
+Created
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 0,
+    "src": "string",
+    "mime_type": "string",
+    "custom_properties": {}
+  }
+}
+No links
+
+GET
+/media/{id}
+Get media
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The media’s unique ID
+
+id
+Responses
+Code	Description	Links
+200	
+Information about the media
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "data": {
+    "id": 0,
+    "src": "string",
+    "mime_type": "string",
+    "custom_properties": {}
+  }
+}
+No links
+404	
+The media not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links
+
+DELETE
+/media/{id}
+Delete media
+
+
+Parameters
+Try it out
+Name	Description
+id *
+integer
+(path)
+The media’s unique ID
+
+id
+Responses
+Code	Description	Links
+204	
+Successful operation, 204
+
+Media type
+Controls Accept header.
+No links
+404	
+The media not found
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "code": "error_code_number",
+  "message": "error message"
+}
+No links

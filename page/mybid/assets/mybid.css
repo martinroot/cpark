@@ -1,0 +1,68 @@
+/* MyBid page safe layout fixes: prevent content from going under fixed menus */
+html, body {
+  height: 100%;
+}
+
+/* Reserve space for potential fixed top navbar (Bootstrap default ~56px) */
+body {
+  padding-top: 64px;
+}
+@media (max-width: 575.98px) {
+  body { padding-top: 70px; }
+}
+
+/* Ensure primary content layers above collapsible sidebar overlays */
+main, .content, .container, .container-fluid, .mybid-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* If page content isn't within grid columns, add a safe left padding on md+ */
+@media (min-width: 768px) {
+  .mybid-wrap,
+  main .mybid-wrap,
+  .container.mybid-wrap,
+  .container-fluid.mybid-wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Prevent sidebar overlays from covering content when opened */
+#sidebarMenu {
+  z-index: 1; /* content uses z-index:2 above */
+}
+
+/* Readable blocks for results/output */
+.mybid-result,
+.mbid-result,
+#mybid-result,
+.mybid-output,
+pre.mybid,
+pre#mybid-result {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #212529;
+  max-height: 60vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* General monospace for pre/code blocks on this page */
+pre, code, kbd, samp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Compact form spacing so controls don't hide under menu on small screens */
+.mybid-form .form-group,
+.mybid-form .form-row {
+  margin-bottom: 0.75rem;
+}
+

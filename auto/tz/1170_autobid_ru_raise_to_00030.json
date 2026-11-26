@@ -1,0 +1,20 @@
+{
+  "camp_id": 1170,
+  "campaign_name": "",
+  "network": "",
+  "auto_status": "нет данных",
+  "modules": [
+    {
+      "name": "autobid",
+      "params": {
+        "geo": "RU",
+        "target_cpc": 0.0003,
+        "mode": "raise_to",
+        "limit": "only_RU",
+        "check_after_min": 60
+      }
+    }
+  ],
+  "notes": "Сегодня (UTC) по RU ≥18 кликов, margin>0.34. Поднять CPC по RU до $0.00030 и проверить метрики через 1 час. Другие GEO/oid не менять. Источник/модули авто не подтверждены.",
+  "sql": "DESCRIBE `template_module`;"
+}

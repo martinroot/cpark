@@ -1,0 +1,28 @@
+{
+  "camp_id": 1176,
+  "campaign_name": "",
+  "network": "нет данных",
+  "auto_status": "нет данных",
+  "modules": [
+    {
+      "name": "autobid",
+      "params": {
+        "geo": "LB",
+        "mode": "cap",
+        "max_cpc": 0.00022
+      }
+    }
+  ],
+  "notes": "Сегодня (UTC) LB убыточен при ~10 кликах; держать CPC ≤ $0.00022 по LB. Пересмотр после 20–30 кликов. Данных по авто-модулям/сети нет.",
+  "ops": [
+    {
+      "op": "enable_autobid",
+      "args": {
+        "camp_id": 1176,
+        "geo": "LB",
+        "mode": "cap",
+        "max_cpc": 0.00022
+      }
+    }
+  ]
+}

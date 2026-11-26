@@ -1,0 +1,5 @@
+{
+    "require": {
+        "kadam/php-sdk": "^1.5"
+    }
+}
